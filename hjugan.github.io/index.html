@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- The <head> holds information ABOUT the page: its title, fonts and stylesheet. Nothing here shows on screen. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Henry Jugan</title>
+  <meta name="description" content="Henry Jugan: physics and astrophysics student at UC Berkeley building simulations of rockets and stars.">
+
+  <!-- Fonts come from Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- All the colors and layout live in style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="nav">
+    <a class="logo" href="#top">Henry Jugan</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ========== HERO: the first screen ========== -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker">Physics &amp; Astrophysics · UC Berkeley</p>
+        <h1>I create simulations to solve problems and measure the unmeasurable.</h1>
+        <p class="lead">I'm Henry, a physics and astrophysics student at UC Berkeley, graduating in December 2027. I'm looking for a summer 2027 internship in aerospace, fusion or clean energy.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="resume.pdf">Resume (PDF)</a>
+        </div>
+      </div>
+      <!-- The picture is a real random walk: images/hero.svg is made by scripts/make_hero.py -->
+      <img class="hero-art" src="images/hero.svg" alt="Colored photon paths scattering out of a glowing star">
+    </section>
+
+    <!-- ========== ABOUT ME ========== -->
+    <section id="about" class="band">
+      <h2>About me</h2>
+      <div class="about">
+        <div>
+          <p>I study physics and astrophysics at UC Berkeley. The problems that hold me are the ones no instrument can reach. How long does light take to escape a star? How fast does a rocket's tank pressure fall in flight? I build simulations to find out.</p>
+          <p>Beyond physics, I'm drawn to computational biology, neuroscience, plant biology and regenerative farming. I spend all of my free time outside or with my friends. Ideally both at the same time! I love working with others. If you're reading this, don't hesitate to reach out. I love making new friends.</p>
+        </div>
+        <div>
+          <h3>Outside of class</h3>
+          <ul class="tags">
+            <li>Rock climbing</li>
+            <li>Hiking</li>
+            <li>Bikepacking</li>
+            <li>Distance running</li>
+            <li>Brazilian jiu-jitsu</li>
+            <li>Teaching and practicing yoga</li>
+            <li>Traveling</li>
+            <li>Writing</li>
+            <li>Science fiction</li>
+            <li>STEM video production</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="band">
+      <h2>Projects</h2>
+
+      <!-- A "feature" is a big project card with a picture next to the text -->
+      <article class="feature">
+        <figure class="light tall">
+          <!-- The engine schematic from my "Eureka CF Engine Schematic" page: tanks, injector, chamber and nozzle, plus the loop back to the tank -->
+          <img src="images/eureka-cf-schematic.svg" alt="Schematic of the Eureka CF engine: the N₂O tank and piston-fed IPA tank feed an injector, combustion chamber, throat and nozzle, with a feedback loop back to the tank" loading="lazy">
+        </figure>
+        <div>
+          <p class="meta">Space Enterprise at Berkeley · Python, C++ · Oct to Dec 2026</p>
+          <h3>Pressure-adjusted thrust simulation</h3>
+          <p>Nitrous oxide pressurizes itself. As the liquid boils, the tank cools and its pressure sags, and the thrust sags with it. I modeled that chain for SEB's Eureka 3 rocket: tank, injector, chamber and nozzle, with thrust that climbs as the air thins.</p>
+          <p>The solver splits liquid from vapor with a 2×2 linear system and marches forward in time with RK4.</p>
+          <p class="result">My simulation matched six cold-flow tests to within <strong>about 1%</strong> and predicted an independent test to within 2%. The propulsion team is using it to build Eureka 3.</p>
+        </div>
+      </article>
+
+      <!-- "wide" stacks this project: the animation is wide (two panels), so it gets the full width above the text -->
+      <article class="feature wide">
+        <figure>
+          <!-- controls = play/pause buttons, muted + loop + playsinline let it autoplay on phones -->
+          <video src="images/photon-escape.mp4" poster="images/photon-escape-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="100 photons random-walking out of a star, next to a histogram of escape times for 3,000 photons"></video>
+        </figure>
+        <div>
+          <p class="meta">EPS 109 final project · Python, NumPy · Nov to Dec 2026</p>
+          <h3>How long does light take to escape a star?</h3>
+          <p>Light born in a star's core does not fly straight out. It scatters, again and again, in a random walk toward the surface. I simulated that walk with Monte Carlo methods. The star's structure comes from solving the Lane-Emden equation with Runge-Kutta integration, and I used delta tracking to build a vectorized photon engine.</p>
+          <p class="result">The simulation recovers the random-walk law ⟨N⟩ ≈ ½(R/ℓ)². In the Sun, a photon needs <strong>at least ~3,600 years</strong> to get out. In a straight line, it would take 2.3 seconds.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <figure class="light">
+          <img src="images/erosion-lab-final.jpg" alt="3D view and contour map of a simulated landscape with evenly spaced ridges and valleys" loading="lazy">
+        </figure>
+        <div>
+          <p class="meta">EPS 109 lab 9 and homework 9 · Python, NumPy, Matplotlib · Oct to Nov 2026</p>
+          <h3>Simulating how rivers carve a landscape</h3>
+          <p>Given enough time, rain turns a landscape into something orderly. My model, based on Perron et al. (2008), routes rain downhill to find how much area drains through each cell. Each step, stream erosion lowers the ground, soil creep smooths it and tectonic uplift raises it. I wrote the erosion and diffusion terms and chose a stable time step.</p>
+          <p>I generated terrain in order to test the model. I added a volcano with a collapsed crater and a lava dome, a notch in its rim and a curved mountain ridge. The crater drains through the notch and cuts a deep gorge. When I raised erosion and lowered diffusion, rounded hills became sharp ridges and narrow canyons.</p>
+          <p class="result">After 2,500 steps, or 1.25 million years, the lab model grows <strong>evenly spaced valleys</strong> on its own. Perron's paper explains why.</p>
+        </div>
+      </article>
+
+      <!-- A full-width stop-motion loop: the six snapshots from one homework run, played in order.
+           autoplay + muted + loop + playsinline = it plays on its own, silently, on phones too -->
+      <figure class="strip light">
+        <video src="images/erosion-stop-motion.mp4" poster="images/erosion-stop-motion-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stop-motion of a ridge eroding into the sea over 625,000 years, in map view and 3D"></video>
+        <figcaption>One homework run: 625,000 years in six frames. Left, the map, with the shoreline in blue. Right, height above sea level.</figcaption>
+      </figure>
+
+      <!-- Smaller cards in a grid -->
+      <div class="cards">
+        <article class="card">
+          <p class="meta">Python, PyTorch · May 2026</p>
+          <h3>Galaxy morphology with deep learning</h3>
+          <p>I trained a custom CNN and a ResNet-18 on more than 61,000 galaxy images from the Sloan Digital Sky Survey. Transfer learning and data augmentation cut validation error from 0.13 to 0.087. The model puts the local galaxy merger fraction at 1.3%.</p>
+        </article>
+        <article class="card">
+          <p class="meta">Python, SQL, MCMC · Apr 2026</p>
+          <h3>Stellar spectra with APOGEE</h3>
+          <p>From five stellar labels, I built a generative model of giant-star spectra. Then I wrote a Metropolis–Hastings sampler from scratch to run the problem in reverse: given an unknown spectrum, infer the labels.</p>
+        </article>
+        <article class="card">
+          <p class="meta">Python, OSMnx · In progress</p>
+          <h3>Personalized hiking trail generator</h3>
+          <p>The code turns a park's trails into a graph: junctions become nodes, trails become edges. Elevation sampled along each trail gives the true climb. Next, I'll weight the graph by a hiker's preferences and suggest a route.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section id="experience" class="band">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">Sept 2025 to now</p>
+          <h3>Fluid Systems Analyst, Simulations &amp; Propulsion</h3>
+          <p class="where">Space Enterprise at Berkeley</p>
+          <p>I model tanks and thrust, simulate the feed system in Simulink, run CFD in ANSYS Fluent and build thrust curves in OpenRocket. I contributed to the Prospect 1 launch, which reached 9,000 ft at Mach 0.7.</p>
+        </li>
+        <li>
+          <p class="when">Oct 2025 to May 2026</p>
+          <h3>Undergraduate Researcher</h3>
+          <p class="where">N3AS: Network for Neutrinos, Nuclear Astrophysics and Symmetries</p>
+          <p>I ran Monte Carlo grid simulations in Python, C++ and Lua to help astronomers identify r-process kilonovae, then presented the results to more than 100 students and researchers.</p>
+        </li>
+        <li>
+          <p class="when">Aug 2023 to May 2025</p>
+          <h3>Teaching Assistant</h3>
+          <p class="where">Santa Barbara City College</p>
+          <p>I wrote practice exams and led study groups in math, physics and astronomy. I also ran drop-in tutoring for every lower-division math course.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section class="band">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, C, C++, Java, MATLAB, SQL, Lua, Bash, JavaScript, HTML, CSS</dd>
+        <dt>Scientific computing</dt><dd>NumPy, SciPy, Pandas, Matplotlib, Astropy, ObsPy, Cartopy, Biopython, UMAP, Manim</dd>
+        <dt>Machine learning</dt><dd>PyTorch, PyTorch Lightning, TensorFlow, deep learning and computer vision, model optimization</dd>
+        <dt>Engineering tools</dt><dd>ANSYS Fluent, Simulink, OpenRocket, Grafana, Git, LaTeX</dd>
+        <dt>Statistics and data</dt><dd>Bayesian inference, MCMC, maximum likelihood estimation, principal component analysis, error and uncertainty analysis, data pipelines, data visualization</dd>
+        <dt>Modeling and simulation</dt><dd>Numerical methods, Monte Carlo, computational fluid dynamics, mathematical modeling, graph theory and network modeling, algorithm development</dd>
+        <dt>Coursework</dt><dd>Stellar Physics, Planetary Astrophysics, Quantum Mechanics, Statistical Thermodynamics, Analytic Mechanics, Electromagnetism and Optics, Differential Equations, Linear Algebra, Computer Simulations in Earth and Planetary Science, Data Science for Astronomers</dd>
+      </dl>
+    </section>
+  </main>
+
+  <!-- ========== CONTACT / FOOTER ========== -->
+  <footer id="contact">
+    <h2>Let's talk</h2>
+    <p>Ask me for the code, or for a walk through any project.</p>
+    <div class="buttons">
+      <a class="btn primary" href="mailto:hjugan@berkeley.edu">hjugan@berkeley.edu</a>
+      <a class="btn" href="https://github.com/hjugan">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/henry-jugan/">LinkedIn</a>
+    </div>
+    <p class="small">© 2026 Henry Jugan</p>
+  </footer>
+</body>
+</html>
