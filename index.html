@@ -34,7 +34,7 @@
       <div class="hero-text">
         <p class="kicker">Physics &amp; Astrophysics · UC Berkeley</p>
         <h1>I create simulations to solve problems and measure the unmeasurable.</h1>
-        <p class="lead">I'm Henry, a physics and astrophysics student at UC Berkeley, graduating in December 2027. I'm looking for a summer 2027 internship in aerospace, fusion or clean energy.</p>
+        <p class="lead">I'm Henry, a physics and astrophysics student at UC Berkeley. I'm looking for a Summer 2027 internship in aerospace, fusion or clean energy.</p>
         <div class="buttons">
           <a class="btn primary" href="#projects">See my projects</a>
           <a class="btn" href="resume.pdf">Resume (PDF)</a>
@@ -96,7 +96,7 @@
           <video src="images/photon-escape.mp4" poster="images/photon-escape-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="100 photons random-walking out of a star, next to a histogram of escape times for 3,000 photons"></video>
         </figure>
         <div>
-          <p class="meta">EPS 109 final project · Python, NumPy · Nov to Dec 2026</p>
+          <p class="meta">Simulation Project · Python, NumPy · Nov to Dec 2026</p>
           <h3>How long does light take to escape a star?</h3>
           <p>Light born in a star's core does not fly straight out. It scatters, again and again, in a random walk toward the surface. I simulated that walk with Monte Carlo methods. The star's structure comes from solving the Lane-Emden equation with Runge-Kutta integration, and I used delta tracking to build a vectorized photon engine.</p>
           <p class="result">The simulation recovers the random-walk law ⟨N⟩ ≈ ½(R/ℓ)². In the Sun, a photon needs <strong>at least ~3,600 years</strong> to get out. In a straight line, it would take 2.3 seconds.</p>
@@ -108,7 +108,7 @@
           <img src="images/erosion-lab-final.jpg" alt="3D view and contour map of a simulated landscape with evenly spaced ridges and valleys" loading="lazy">
         </figure>
         <div>
-          <p class="meta">EPS 109 lab 9 and homework 9 · Python, NumPy, Matplotlib · Oct to Nov 2026</p>
+          <p class="meta">Simulation Project · Python, NumPy, Matplotlib · Oct to Nov 2026</p>
           <h3>Simulating how rivers carve a landscape</h3>
           <p>Given enough time, rain turns a landscape into something orderly. My model, based on Perron et al. (2008), routes rain downhill to find how much area drains through each cell. Each step, stream erosion lowers the ground, soil creep smooths it and tectonic uplift raises it. I wrote the erosion and diffusion terms and chose a stable time step.</p>
           <p>I generated terrain in order to test the model. I added a volcano with a collapsed crater and a lava dome, a notch in its rim and a curved mountain ridge. The crater drains through the notch and cuts a deep gorge. When I raised erosion and lowered diffusion, rounded hills became sharp ridges and narrow canyons.</p>
@@ -123,13 +123,27 @@
         <figcaption>One homework run: 625,000 years in six frames. Left, the map, with the shoreline in blue. Right, height above sea level.</figcaption>
       </figure>
 
+      <!-- Galaxy project: its own feature, with the model's top merger picks beside the text -->
+      <article class="feature">
+        <figure class="light">
+          <img src="images/galaxy-top-mergers.jpg" alt="A grid of 25 galaxies, the model's highest merger scores, showing tidal tails and double nuclei" loading="lazy">
+        </figure>
+        <div>
+          <p class="meta">Machine Learning Project · Python, PyTorch, PyTorch Lightning · May 2026</p>
+          <h3>Galaxy morphology with deep learning</h3>
+          <p>Galaxy Zoo asked volunteers to sort galaxies by shape. People disagree, tire and second-guess. I trained a neural network to do the same work, using 61,578 Sloan Digital Sky Survey images, each labeled with the vote fractions for 37 Galaxy Zoo 2 answers.</p>
+          <p>I built a custom CNN and set it against ResNet-18. Transfer learning, a learning-rate scheduler and random rotations brought the best validation error to 0.087, well under the 0.13 baseline.</p>
+          <p class="result">Run on the full test set, the model counts <strong>1.3% of nearby galaxies as mergers</strong>, inside the 1–4% range that Lotz et al. (2011) report. All 25 of its top picks, shown here, carry tidal tails, double nuclei or interacting pairs.</p>
+        </div>
+      </article>
+
+      <figure class="strip light">
+        <img src="images/galaxy-augmentation.jpg" alt="Two training curves: without augmentation, training error keeps falling while validation error stalls; with rotations, both fall together" loading="lazy">
+        <figcaption>Rotating the training images stopped the model from memorizing them. Left, without it: training error keeps falling while validation error stalls. Right, with it: the two fall together.</figcaption>
+      </figure>
+
       <!-- Smaller cards in a grid -->
       <div class="cards">
-        <article class="card">
-          <p class="meta">Python, PyTorch · May 2026</p>
-          <h3>Galaxy morphology with deep learning</h3>
-          <p>I trained a custom CNN and a ResNet-18 on more than 61,000 galaxy images from the Sloan Digital Sky Survey. Transfer learning and data augmentation cut validation error from 0.13 to 0.087. The model puts the local galaxy merger fraction at 1.3%.</p>
-        </article>
         <article class="card">
           <p class="meta">Python, SQL, MCMC · Apr 2026</p>
           <h3>Stellar spectra with APOGEE</h3>
